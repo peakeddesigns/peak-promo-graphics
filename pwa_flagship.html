@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html,body { width:800px; height:800px; }
+  .canvas {
+    position:relative; width:800px; height:800px; overflow:hidden;
+    background:#283C91;
+    font-family:'Poppins',sans-serif;
+  }
+  /* subtle depth + faint peak motif */
+  .vignette{position:absolute;inset:0;background:radial-gradient(120% 90% at 78% 18%, rgba(0,157,153,.20), rgba(40,60,145,0) 55%),linear-gradient(180deg,#2b4099 0%,#243781 100%);}
+  .peakline{position:absolute;right:-60px;bottom:-40px;opacity:.10;}
+
+  /* IMAGE ZONE (top) */
+  .photo{
+    position:absolute; top:0; left:0; width:800px; height:352px; overflow:hidden;
+    background:linear-gradient(135deg,#0f7f7c 0%, #12507a 55%, #283C91 100%);
+  }
+  .photo .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:44px 44px;}
+  .photo .fade{position:absolute;left:0;right:0;bottom:0;height:150px;background:linear-gradient(180deg,rgba(40,60,145,0),#283C91);}
+  .ph-label{position:absolute;left:50%;top:56%;transform:transl(-50%,-50%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;color:rgba(255,255,255,.82);}
+  .ph-label .ic{width:52px;height:52px;border:2px solid rgba(255,255,255,.7);border-radius:12px;display:flex;align-items:center;justify-content:center;}
+  .ph-label span{font-family:'Poppins';font-weight:500;font-size:15px;letter-spacing:.02em;}
+
+  /* logo lockup over photo */
+  .logo{position:absolute;top:40px;left:60px;display:flex;align-items:center;gap:12px;z-index:3;}
+  .logo .mark{width:34px;height:34px;}
+  .logo .wm{line-height:1;}
+  .logo .wm b{display:block;font-family:'Raleway';font-weight:800;color:#fff;font-size:20px;letter-spacing:.06em;}
+  .logo .wm i{display:block;font-style:normal;font-family:'Poppins';font-weight:500;color:#9fe8e6;font-size:10.5px;letter-spacing:.42em;margin-top:2px;}
+
+  .tag{position:absolute;top:44px;right:60px;z-index:3;background:rgba(0,157,153,.9);color:#fff;font-family:'Poppins';font-weight:600;font-size:12px;letter-spacing:.08em;text-transform:uppercase;padding:8px 14px;border-radius:999px;}
+
+  /* TEXT ZONE (bottom) */
+  .body{position:absolute;left:60px;right:60px;top:392px;}
+  h1{font-family:'Raleway';font-weight:800;color:#fff;font-size:52px;line-height:1.06;letter-spacing:-.01em;}
+  h1 .hl{background:#00D4CC;color:#10214f;padding:2px 16px 6px;border-radius:10px;box-decoration-break:clone;-webkit-box-decoration-break:clone;}
+  .sub{font-family:'Poppins';font-weight:400;color:rgba(255,255,255,.86);font-size:21px;line-height:1.42;margin-top:18px;max-width:600px;}
+
+  .cta{position:absolute;left:60px;bottom:56px;display:flex;align-items:center;gap:22px;}
+  .wa{display:flex;align-items:center;gap:11px;background:#009D99;color:#fff;font-family:'Poppins';font-weight:600;font-size:19px;padding:16px 26px;border-radius:999px;box-shadow:0 10px 26px rgba(0,157,153,.34);}
+  .wa svg{width:22px;height:22px;}
+  .url{font-family:'Poppins';font-weight:500;color:rgba(255,255,255,.7);font-size:16px;letter-spacing:.01em;}
+</style>
+</head>
+<body>
+<div class="canvas" data-document-role="page" data-label="PWA Awareness — WhatsApp 800x800">
+  <div class="vignette"></div>
+  <svg class="peakline" width="380" height="300" viewBox="0 0 380 300"><path d="M0 300 L150 70 L230 170 L300 90 L380 300 Z" fill="none" stroke="#7fe3df" stroke-width="3"/></svg>
+
+  <div class="photo">
+    <div class="grid"></div>
+    <div class="ph-label">
+      <div class="ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="1.8"><rect x="3" y="6" width="18" height="13" rx="2"/><circle cx="12" cy="12.5" r="3.4"/><path d="M8 6l1.5-2h5L16 6"/></svg></div>
+      <span>Coastal Panama business photo</span>
+    </div>
+    <div class="fade"></div>
+  </div>
+
+  <div class="logo">
+    <svg class="mark" viewBox="0 0 40 40"><path d="M20 4 L36 34 L24 34 L20 26 L16 34 L4 34 Z" fill="#009D99"/><path d="M20 4 L28 19 L23 19 L20 13 Z" fill="#2fe0d8"/></svg>
+    <div class="wm"><b>PEAK</b><i>WEB AGENCY</i></div>
+  </div>
+  <div class="tag">Panama</div>
+
+  <div class="body">
+    <h1>Websites that work<br>as hard as <span class="hl">you do</span></h1>
+    <div class="sub">Conversion-focused websites, built for Panama's market. Found, trusted, booked.</div>
+  </div>
+
+  <div class="cta">
+    <div class="wa">
+      <svg viewBox="0 0 32 32" fill="#fff"><path d="M16 3C9.4 3 4 8.4 4 15c0 2.1.6 4.1 1.6 5.9L4 29l8.3-1.6c1.7.9 3.6 1.4 5.7 1.4 6.6 0 12-5.4 12-12S22.6 3 16 3zm0 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.5.7.7-3.4-.2-.4C6.5 18.7 6 16.9 6 15c0-5.5 4.5-10 10-10s10 4.5 10 10-4.5 9.8-10 9.8zm5.5-7.3c-.3-.2-1.8-.9-2-1-.3-.1-.5-.2-.7.2s-.8 1-.9 1.2c-.2.2-.3.2-.6.1-1.8-.9-3-1.6-4.2-3.6-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.5 0-.2-.7-1.7-1-2.3-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 3 1.3 3 .9 3.5.8.5 0 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"/></svg>
+      Message us on WhatsApp
+    </div>
+    <div class="url">peakwebagency.com</div>
+  </div>
+</div>
+</body>
+</html>
